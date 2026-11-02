@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const featured = [products[0], products[4], products[2], products[6]];
+  const featured = ["s1", "w1", "s3", "w3"].map((id) => products.find((p) => p.id === id)!);
   return (
     <main>
       <section className="relative h-screen min-h-[640px] overflow-hidden">
