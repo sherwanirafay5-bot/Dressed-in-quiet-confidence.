@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SummerRouteImport } from './routes/summer'
+import { Route as WinterRouteImport } from './routes/winter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SummerRoute = SummerRouteImport.update({
+  id: '/summer',
+  path: '/summer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WinterRoute = WinterRouteImport.update({
+  id: '/winter',
+  path: '/winter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/summer': typeof SummerRoute
+  '/winter': typeof WinterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/summer': typeof SummerRoute
+  '/winter': typeof WinterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/summer': typeof SummerRoute
+  '/winter': typeof WinterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/summer' | '/winter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/summer' | '/winter'
+  id: '__root__' | '/' | '/summer' | '/winter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SummerRoute: typeof SummerRoute
+  WinterRoute: typeof WinterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/summer': {
+      id: '/summer'
+      path: '/summer'
+      fullPath: '/summer'
+      preLoaderRoute: typeof SummerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/winter': {
+      id: '/winter'
+      path: '/winter'
+      fullPath: '/winter'
+      preLoaderRoute: typeof WinterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SummerRoute: SummerRoute,
+  WinterRoute: WinterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
